@@ -1,0 +1,6 @@
+{
+  "name": "SHAHZAD Salon Pro",
+  "description": "Multi-tenant Beauty Salon & Parlour Management SaaS with Super Admin control, subscription & lifetime access, POS billing, appointments, staff, inventory, reports, and Urdu/English support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

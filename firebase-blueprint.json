@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "SuperAdmin": {
+      "title": "Super Admin",
+      "description": "Authorized platform owner account",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "Salon": {
+      "title": "Salon Account",
+      "description": "Multi-tenant beauty salon account and subscription metadata",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "ownerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "ownerEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "planType": { "type": "string", "enum": ["1_MONTH", "3_MONTHS", "6_MONTHS", "1_YEAR", "LIFETIME"] },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" },
+        "isBlocked": { "type": "boolean" },
+        "currency": { "type": "string", "enum": ["PKR"] },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "name", "username", "ownerName", "ownerEmail", "planType", "isActive", "isBlocked", "currency", "language", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SalonEmailIndex": {
+      "title": "Salon Email Index",
+      "description": "Maps verified login email to assigned salonId",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "salonName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "manager", "receptionist", "stylist"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "salonId", "salonName", "role", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Salon service catalog item",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameUr": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "discount": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "name", "category", "price", "discount", "durationMinutes", "isActive", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Salon customer profile and ledger totals",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobile": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "totalSpent": { "type": "number" },
+        "pendingBalance": { "type": "number" },
+        "visitCount": { "type": "number" },
+        "loyaltyPoints": { "type": "number" },
+        "membershipTier": { "type": "string", "maxLength": 40 },
+        "lastVisitAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "name", "mobile", "totalSpent", "pendingBalance", "visitCount", "loyaltyPoints", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill / Invoice",
+      "description": "POS invoice with payment breakdown",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerMobile": { "type": "string", "maxLength": 30 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "total": { "type": "number" },
+        "advanceAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "remainingBalance": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "JazzCash", "Easypaisa", "Bank Transfer"] },
+        "status": { "type": "string", "enum": ["paid", "partial", "pending", "refunded"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "billDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "invoiceNumber", "customerId", "customerName", "items", "subtotal", "discount", "total", "advanceAmount", "paidAmount", "remainingBalance", "paymentMethod", "status", "billDate", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled salon appointment",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerMobile": { "type": "string", "maxLength": 30 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceName": { "type": "string", "maxLength": 160 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 20 },
+        "advanceAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "customerName", "serviceName", "date", "time", "status", "createdAt", "updatedAt"]
+    },
+    "Staff": {
+      "title": "Staff Member",
+      "description": "Salon employee profile, salary, and commission",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 80 },
+        "mobile": { "type": "string", "maxLength": 30 },
+        "salary": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "assignedServices": { "type": "string", "maxLength": 300 },
+        "isActive": { "type": "boolean" },
+        "totalSales": { "type": "number" },
+        "presentDays": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "name", "role", "mobile", "salary", "commissionRate", "isActive", "createdAt", "updatedAt"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily staff attendance record",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128 },
+        "staffId": { "type": "string", "maxLength": 128 },
+        "staffName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["present", "absent", "leave"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "staffId", "staffName", "date", "status", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Salon operating expense entry",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["Salary", "Rent", "Electricity", "Products", "Other"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "category", "title", "amount", "date", "createdAt"]
+    },
+    "InventoryItem": {
+      "title": "Inventory Product",
+      "description": "Salon product stock item",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "alertThreshold": { "type": "number" },
+        "supplierName": { "type": "string", "maxLength": 120 },
+        "supplierPhone": { "type": "string", "maxLength": 30 },
+        "lastPurchasedAt": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "name", "purchasePrice", "sellingPrice", "quantity", "alertThreshold", "createdAt", "updatedAt"]
+    },
+    "Package": {
+      "title": "Bridal Package",
+      "description": "Bundled bridal or event makeup package",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "services": { "type": "string", "maxLength": 500 },
+        "originalPrice": { "type": "number" },
+        "packagePrice": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "name", "services", "originalPrice", "packagePrice", "isActive", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Discount Coupon",
+      "description": "Promotional discount coupon",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "code", "discountType", "value", "isActive", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "Immutable audit log entry",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorEmail", "action", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/superAdmins/{uid}": { "schema": { "$ref": "#/entities/SuperAdmin" }, "description": "Platform Super Admins" },
+    "/salons/{salonId}": { "schema": { "$ref": "#/entities/Salon" }, "description": "Multi-tenant salon accounts" },
+    "/salonEmailIndex/{emailKey}": { "schema": { "$ref": "#/entities/SalonEmailIndex" }, "description": "Email-to-salon lookup index" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Super Admin audit logs" },
+    "/salons/{salonId}/services/{serviceId}": { "schema": { "$ref": "#/entities/Service" }, "description": "Salon services" },
+    "/salons/{salonId}/customers/{customerId}": { "schema": { "$ref": "#/entities/Customer" }, "description": "Salon customers" },
+    "/salons/{salonId}/bills/{billId}": { "schema": { "$ref": "#/entities/Bill" }, "description": "POS bills and invoices" },
+    "/salons/{salonId}/appointments/{appointmentId}": { "schema": { "$ref": "#/entities/Appointment" }, "description": "Salon appointments" },
+    "/salons/{salonId}/staff/{staffId}": { "schema": { "$ref": "#/entities/Staff" }, "description": "Salon staff members" },
+    "/salons/{salonId}/attendance/{attendanceId}": { "schema": { "$ref": "#/entities/Attendance" }, "description": "Staff attendance" },
+    "/salons/{salonId}/expenses/{expenseId}": { "schema": { "$ref": "#/entities/Expense" }, "description": "Salon expenses" },
+    "/salons/{salonId}/inventory/{productId}": { "schema": { "$ref": "#/entities/InventoryItem" }, "description": "Salon product inventory" },
+    "/salons/{salonId}/packages/{packageId}": { "schema": { "$ref": "#/entities/Package" }, "description": "Bridal and event packages" },
+    "/salons/{salonId}/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Discount coupons" },
+    "/salons/{salonId}/activityLogs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Salon activity logs" }
+  }
+}
